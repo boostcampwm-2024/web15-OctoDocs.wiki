@@ -8,15 +8,16 @@
 
 ## 📆 일지
 <details>
-<summary> <h3> 🕒 데일리 스크럼 <h3/> </summary>
+<summary> <strong> 🕒 데일리 스크럼 </strong> </summary>
 <div markdown="1">
 
 [[🗓️ 데일리 스크럼 캘린더|데일리 스크럼 캘린더]] <br>
+[[📌 데일리 스크럼 템플릿|데일리 스크럼 템플릿]] <br>
 
 </div>
 </details>
 <details>
-<summary> <h3> 📅 회의록 <h3/> </summary>
+<summary> <strong> 📅 회의록 </strong> </summary>
 <div markdown="1">
 
 [[1일차(10/25)|회의록 - 1일차 (10/25)]] <br>
@@ -25,7 +26,7 @@
 </div>
 </details>
 <details>
-<summary> <h3> 👨‍💻 멘토링 일지 <h3/> </summary>
+<summary> <strong> 👨‍💻 멘토링 일지 </strong> </summary>
 <div markdown="1">
 
 [[📌 멘토링 일지 템플릿|멘토링 일지 템플릿]] <br>
@@ -33,7 +34,7 @@
 </div>
 </details>
 <details>
-<summary> <h3> 🔁 회고 <h3/> </summary>
+<summary> <strong> 🔁 회고 </strong> </summary>
 <div markdown="1">
 
 [[📌 회고 템플릿|회고 템플릿]] <br>
@@ -41,7 +42,7 @@
 </div>
 </details>
 <details>
-<summary> <h3> 📢 발표 <h3/> </summary>
+<summary> <strong>📢 발표 </strong> </summary>
 <div markdown="1">
 
 

@@ -44,8 +44,10 @@ bug / feature 라벨 : `Bug`, `Feature`
 ```
 
 
+# PR 컨벤션
+   
 ## PR
-    
+ 
 ```markdown
 <!-- PR>
 

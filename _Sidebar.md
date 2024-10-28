@@ -7,7 +7,6 @@
 [[🌲 브랜치 전략|브랜치 전략]] <br>
 
 ## 📆 일지
-
 <details>
 <summary> <h3> 🕒 데일리 스크럼 <h3/> </summary>
 <div markdown="1">
@@ -16,7 +15,6 @@
 
 </div>
 </details>
-
 <details>
 <summary> <h3> 📅 회의록 <h3/> </summary>
 <div markdown="1">
@@ -26,7 +24,6 @@
 
 </div>
 </details>
-
 <details>
 <summary> <h3> 👨‍💻 멘토링 일지 <h3/> </summary>
 <div markdown="1">
@@ -35,7 +32,6 @@
 
 </div>
 </details>
-
 <details>
 <summary> <h3> 🔁 회고 <h3/> </summary>
 <div markdown="1">
@@ -44,11 +40,9 @@
 
 </div>
 </details>
-
 <details>
 <summary> <h3> 📢 발표 <h3/> </summary>
 <div markdown="1">
-
 
 
 </div>

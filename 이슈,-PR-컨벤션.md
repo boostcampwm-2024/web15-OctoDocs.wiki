@@ -1,3 +1,28 @@
+# 이슈 컨벤션
+
+## 이슈 라벨 
+
+FE / BE 라벨 : `FE`, `BE` <br>
+bug / feature 라벨 : `Bug`, `Feature`
+
+
+## 기능 추가 이슈
+    
+```markdown
+<!-- 기능 추가 이슈>
+## 어떤 기능인가요?
+    
+> 추가하려는 기능에 대해 간결하게 설명해주세요
+    
+## 작업 상세 내용
+    
+- [ ] TODO
+- [ ] TODO
+- [ ] TODO
+    
+## 참고할만한 자료(선택)
+```
+    
 ## 버그 이슈
 
 ```markdown
@@ -17,30 +42,6 @@
 
 ## 참고할만한 자료(선택)
 ```
-
-> https://github.com/boostcampwm2023/web18_Dandi/issues?page=2&q=is%3Aissue+is%3Aclosed
-
-## 기능 추가
-    
-```markdown
-<!-- 기능 추가 이슈>
-## 어떤 기능인가요?
-    
-> 추가하려는 기능에 대해 간결하게 설명해주세요
-    
-## 작업 상세 내용
-    
-- [ ] TODO
-- [ ] TODO
-- [ ] TODO
-    
-## 참고할만한 자료(선택)
-```
-    
-## 이슈 라벨 
-
-필수 라벨 : `FE`, `BE`
-라벨 : `Bug`, `Feature`
 
 
 ## PR

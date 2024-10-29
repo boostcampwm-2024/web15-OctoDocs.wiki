@@ -55,3 +55,28 @@
 
 </div>
 </details>
+
+## 🔧 개발
+
+[[ API 명세|API 명세]] <br>
+[[ WebSocket 명세|WebSocket 명세]] <br>
+
+<details>
+<summary> <strong> 💪 기술적 도전 </strong> </summary>
+<div markdown="1">
+
+<!-- 여기에 기술적 도전 링크를 넣어주세요 -->
+
+</div>
+</details>
+
+
+<details>
+<summary> <strong> 🚧 트러블슈팅 </strong> </summary>
+<div markdown="1">
+
+<!-- 여기에 트러블슈팅 로그 링크를 넣어주세요 -->
+
+</div>
+</details>
+

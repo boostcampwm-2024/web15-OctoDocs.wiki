@@ -62,6 +62,15 @@
 [[ WebSocket 명세|WebSocket 명세]] <br>
 
 <details>
+<summary> <strong> 👀 위키와 학습정리 </strong> </summary>
+<div markdown="1">
+
+<!-- 여기에 위키, 학습정리 링크를 넣어주세요 -->
+
+</div>
+</details>
+
+<details>
 <summary> <strong> 💪 기술적 도전 </strong> </summary>
 <div markdown="1">
 

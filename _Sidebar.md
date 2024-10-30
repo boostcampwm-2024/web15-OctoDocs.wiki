@@ -67,6 +67,7 @@
 <div markdown="1">
 
 <!-- 여기에 위키, 학습정리 링크를 넣어주세요 -->
+[[Novel이란?|Novel이란?]]
 
 </div>
 </details>

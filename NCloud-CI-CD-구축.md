@@ -8,7 +8,7 @@ http://octodocs.s3-website.kr.object.ncloudstorage.com/
 
 Nest의 경우 NCloud Server에 배포를 하였고 데이터베이스인 postgres도 NCloud Server에 배포하였습니다.
 
-![image](https://github.com/user-attachments/assets/5025fc21-6b81-48d7-a549-38b620446c03)
+![image](https://github.com/user-attachments/assets/70f864ed-b50b-4a3c-acac-4fcc2719bd14)
 
 ## CI/CD 도구 
 github actions를 사용했습니다.

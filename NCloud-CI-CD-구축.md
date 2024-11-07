@@ -1,0 +1,26 @@
+# NCloud CI/CD 구축하기 
+
+## 배포 환경
+프론트엔드는 React를 사용하고 있고 백엔드는 Nest.js를 사용하고 있습니다.
+
+React에서 정적 파일을 빌드하면 해당 정적 파일을 NCloud Object Storage에 업로드하고 NCloud Object Storage 정적 웹 사이트 호스팅을 통해 배포를 했습니다.
+http://octodocs.s3-website.kr.object.ncloudstorage.com/
+
+Nest의 경우 NCloud Server에 배포를 하였고 데이터베이스인 postgres도 NCloud Server에 배포하였습니다.
+
+![image](https://github.com/user-attachments/assets/5025fc21-6b81-48d7-a549-38b620446c03)
+
+## CI/CD 도구 
+github actions를 사용했습니다.
+
+## NCloud Object Storage 프론트 배포
+1. main 브랜치에 push가 발생하면 리액트를 빌드합니다.
+2. dist 디렉토리 내부에 빌드된 정적 파일들이 생성되고 이 dist 디렉토리 내부 모든 파일들을 함께 NCloud Object Storage에 업로드 합니다.
+
+## NCloud Server 백엔드 배포
+1. main 브랜치에 push가 발생하면 배포 쉘 스크립트 파일을 NCloud Server로 전송한 뒤 실행합니다.
+2. github에서 최신 변경 사항을 pull 해옵니다.
+3. nest를 실행합니다.
+
+## 개선 사항
+1. 프론트 코드만 push 되더라도 백엔드 서버도 다시 배포됩니다.

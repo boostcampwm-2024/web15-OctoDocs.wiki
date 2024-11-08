@@ -17,6 +17,25 @@ github actions를 사용했습니다.
 1. main 브랜치에 push가 발생하면 리액트를 빌드합니다.
 2. dist 디렉토리 내부에 빌드된 정적 파일들이 생성되고 이 dist 디렉토리 내부 모든 파일들을 함께 NCloud Object Storage에 업로드 합니다.
 
+NCloud Object Storage CLI는 aws-cli와 호환이 됩니다.
+
+다만 github action으로 aws-cli를 사용하여 NCloud Object Storage에 접근할 때 다음과 같은 부분을 주의해야 합니다.
+1. endpoint-url이 필요합니다.
+2. region 설정을 해야 합니다.
+
+```bash
+      # aws cli를 통해 ncloud object storage 업로드
+      - name: Configure AWS credentials
+        env:
+          NCLOUD_ACCESS_KEY_ID: ${{ secrets.NCLOUD_ACCESS_KEY_ID }}
+          NCLOUD_SECRET_ACCESS_KEY: ${{ secrets.NCLOUD_SECRET_ACCESS_KEY }}
+        run: |
+          aws configure set aws_access_key_id $NCLOUD_ACCESS_KEY_ID
+          aws configure set aws_secret_access_key $NCLOUD_SECRET_ACCESS_KEY
+          aws configure set region ap-northeast-2
+          aws --endpoint-url=https://kr.object.ncloudstorage.com s3 cp ./frontend/dist s3://octodocs/ --recursive --debug
+```
+
 ## NCloud Server 백엔드 배포
 1. main 브랜치에 push가 발생하면 배포 쉘 스크립트 파일을 NCloud Server로 전송한 뒤 실행합니다.
 2. github에서 최신 변경 사항을 pull 해옵니다.

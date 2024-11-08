@@ -71,7 +71,8 @@
 
 <!-- 여기에 위키, 학습정리 링크를 넣어주세요 -->
 [[Novel이란?|Novel이란?]] <br>
-[[NCloud CI CD 구축]]
+[[NCloud CI CD 구축]] <br>
+[[private key로 원격 서버 접근]] <br>
 </div>
 </details>
 

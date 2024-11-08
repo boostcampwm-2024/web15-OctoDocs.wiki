@@ -67,7 +67,7 @@
 </div>
 </details>
 
-## 🔧 개발
+## 개발 문서
 
 [[ API 명세|API 명세]] <br>
 [[ WebSocket 명세|WebSocket 명세]] <br>

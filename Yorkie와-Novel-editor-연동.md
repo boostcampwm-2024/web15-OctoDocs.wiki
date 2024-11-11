@@ -55,8 +55,70 @@ async function main() {
 우선 yorkie를 설치합니다.
 
 ```bash
-yarn add yorkie
+yarn add yorkie-js-sdk
 ```
+
+yorkie 서버와 연결합니다.
+```ts
+    const client = new yorkie.Client("http://localhost:8080");
+    await client.activate();
+```
+
+동시에 편집할 문서를 초기화 합니다.
+
+```ts
+    doc = new yorkie.Document("my-text-doc");
+    await client.attach(doc);
+```
+
+다른 사람이 변경한 정보를 확인하려면 document의 root에 접근하여 확인할 수 있습니다.
+
+이 값을 가져와서 novel Editor의 값을 변경해주면 실시간 동시 편집이 될 겁니다. (아마도...)
+```ts
+    doc.subscribe((event: any) => {
+      console.log(JSON.parse(doc.getRoot().hello));
+      if (event.type === "remote-changed") {
+      }
+    });
+```
+
+Novel 에디터의 변경 사항을 저장하려면 다음과 같은 함수를 생성합니다.
+
+editor의 JSON을 가져와서 string으로 바꾼다음 root 안의 값을 변경하는 함수입니다.
+```ts
+  const updateEditor = ({editor}: any) => {
+    doc.update((root: any) => {
+      root.hello = JSON.stringify(editor.getJSON());
+    });
+    client.sync();
+  };
+```
+
+현재는 string으로 바꾸어 저장하고 있는데 나중에는 JSON 자체를 저장하는 방식으로 변경하는 것이 좋을 것 같습니다.
+
+EditorContent의 onUpdate의 props 값으로 넣어줍니다.
+```ts
+    <EditorRoot>
+      <EditorContent
+        ref={ref}
+        initialContent={initialValue2}
+        className="w-[520px] rounded-xl border bg-white p-2"
+        {...(initialValue && { initialContent: initialValue })}
+        extensions={extensions}
+        editorProps={{
+          handleDOMEvents: {
+            keydown: (_view, event) => handleCommandNavigation(event),
+          },
+          attributes: {
+            class: `prose prose-lg prose-headings:font-title font-default focus:outline-none max-w-full`,
+          },
+        }}
+        slotAfter={<ImageResizer />}
+        onUpdate={updateEditor}
+      ></EditorContent>
+    </EditorRoot>
+```
+
 
 # 출처
 https://yorkie.dev/docs

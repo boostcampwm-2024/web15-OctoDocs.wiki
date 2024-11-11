@@ -10,6 +10,12 @@ https://github.com/boostcampwm-2024/web15-OctoDocs/wiki/Novel%EC%9D%B4%EB%9E%80%
 AutoMerge나 Yjs와 같은 다른 라이브러리와 달리 Yorkie에는 SDK, 클라우드 또는 자체 호스팅 서버가 포함된 풀스택 솔루션이 포함되어 있어 애플리케이션에서 공동 편집 기능을 구현하기가 더 쉽습니다.
 
 # Yorkie 사용법
+
+Yorkie 사용법은 공식 문서에 자세히 설명되어 있습니다.
+https://yorkie.dev/docs/js-sdk
+
+자세한 내용은 공식 문서를 참고해주시고 지금은 가장 기본적인 사용법 위주로 설명드리겠습니다.
+
 Yorkie를 사용하는 방법은 크게 두 가지가 있습니다.
 
 Yorkie에서 제공해주는 서버를 사용하는 방식과 자체적으로 띄운 서버에서 사용하는 방식이 있습니다.

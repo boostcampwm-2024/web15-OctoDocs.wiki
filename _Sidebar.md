@@ -80,6 +80,8 @@
 [[Novel이란?|Novel이란?]] <br>
 [[NCloud CI CD 구축]] <br>
 [[private key로 원격 서버 접근]] <br>
+[[Yorkie와 Novel editor 연동]] <br>
+
 </div>
 </details>
 

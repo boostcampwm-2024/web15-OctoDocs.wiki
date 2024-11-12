@@ -85,7 +85,7 @@
 [YJS, Websocket, React-Flow](https://djk0128.notion.site/YJS-13bff3be3e8a80b0bea5dc8e568b79d1) <br>
 [[Nest.js Swagger 사용법]] <br>
 [[WebSocket과 Socket.io에 대해 간단히 알아보기]] <br>
-[[효율적인 Tailwind Props 타입 관리]] <br>
+[[Type-Safety한 Tailwind Props 타입 관리]] <br>
 </div>
 </details>
 

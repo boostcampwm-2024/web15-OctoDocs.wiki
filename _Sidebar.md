@@ -88,6 +88,7 @@
 [[Nest.js Swagger 사용법]] <br>
 [[WebSocket과 Socket.io에 대해 간단히 알아보기]] <br>
 [[Type‐Safety한 Tailwind Props 타입 관리]] <br>
+[[nCloud 서버, VPC 만들고 설정]] <br>
 </div>
 </details>
 

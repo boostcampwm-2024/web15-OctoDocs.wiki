@@ -64,3 +64,28 @@ https://packages.ubuntu.com/search?keywords=nodejs
 node 버전이 12.22.9인 것을 확인할 수 있습니다.
 
 node 버전을 최신 버전으로 올리려면 번거롭지만 수동으로 설치해야 합니다.
+
+# nodejs 버전 업그레이드
+
+버전 업그레이드 하는 방법에는 다양한 방법들이 있습니다.
+
+첫 번째로 DEB repository를 사용하는 방법입니다.
+https://deb.nodesource.com/
+
+node 20버전으로 업그레이드 하고 싶다면 apt 기본 레포지토리 말고 외부 레포지토리를 연결해줍니다.
+
+NodeSource는 Nodejs의 최신 버전을 제공해주는 레포지토리입니다.
+
+```bash
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo bash -
+```
+
+레포지토리를 연결해줬다면 apt를 통해 버전을 업그레이드 해주면 됩니다.
+
+```bash
+apt upgrade nodejs
+node -v
+```
+![image](https://github.com/user-attachments/assets/b809dea8-6ef4-47f8-a39e-13f9d0fe84d3)
+
+

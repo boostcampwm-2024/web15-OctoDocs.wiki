@@ -85,6 +85,7 @@
 [[private key로 원격 서버 접근]] <br>
 [[Yorkie와 Novel editor 연동]] <br>
 [YJS, Websocket, React-Flow](https://djk0128.notion.site/YJS-13bff3be3e8a80b0bea5dc8e568b79d1) <br>
+[YJS, Socket.io](https://djk0128.notion.site/YJS-SocketIO-13fff3be3e8a8073bd2cdebe26aa86f1?pvs=4) <br>
 [[Nest.js Swagger 사용법]] <br>
 [[WebSocket과 Socket.io에 대해 간단히 알아보기]] <br>
 [[Type‐Safety한 Tailwind Props 타입 관리]] <br>

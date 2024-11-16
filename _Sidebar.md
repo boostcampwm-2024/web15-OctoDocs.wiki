@@ -105,6 +105,7 @@
 [[Type‐Safety한 Tailwind Props 타입 관리]] <br>
 [[nCloud 서버, VPC 만들고 설정]] <br>
 [[monorepo로 변경]] <br>
+[[YJS 가이드 근데 이제 Socket.io를 곁들인]] <br>
 
 </div>
 </details>

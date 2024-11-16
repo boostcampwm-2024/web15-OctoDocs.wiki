@@ -349,4 +349,4 @@ setInterval(() => {
 
 간단한 가이드다보니 더 넣지 못한 내용들도 있습니다.. 예를 들어 상태를 저장하기 위해 Y.Map을 사용했지만 그 외의 대부분의 데이터 구조도 지원합니다 (Array, Text). 또 유지될 필요가 없는 상태를 위해서는 `Awareness`를 사용합니다. 
 
-[[YJS, Sockets, React Flow]]에 간단하게 적어두긴 했었는데.. 우선은 이정도면 더 학습해보시는데에는 큰 문제가 없을 것 같습니다. 👏🏻👏🏻
+[YJS, Sockets, React Flow](https://djk0128.notion.site/YJS-13bff3be3e8a80b0bea5dc8e568b79d1)에 간단하게 적어두긴 했었는데.. 우선은 이정도면 더 학습해보시는데에는 큰 문제가 없을 것 같습니다. 👏🏻👏🏻

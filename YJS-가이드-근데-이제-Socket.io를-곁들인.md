@@ -258,9 +258,9 @@ export class YjsService implements OnModuleInit {
 
 또, 지금처럼 y-websocket 사용시, 공유된 상태에 접근 하기 위해서는 (결국 접근해야 처리해줄 수 있으니까) 이런 leveldb 또는 redis를 추가로 사용해야해서 현재 develop 브랜치의 yjs 모듈로는 불가능합니다. 
 
-따라서 우선 **[Socket.io](http://socket.io/)**를 사용해서 현재 공유된 상태에 접근하는 예시를 만들어봤습니다.
+따라서 우선 **Socket.io**를 사용해서 현재 공유된 상태에 접근하는 예시를 만들어봤습니다.
 
-### [[Socket.io](http://socket.io/)](http://Socket.io) 를 사용한 YJS 소켓 서버
+### Socket.io 를 사용한 YJS 소켓 서버
 
 목적은 서버에서 공유된 상태에 접근하는 것입니다. 결국 이 상태에 변경이 일어나면 이를 저장해주는 로직이 서버로 옮겨가야 하기 때문에.
 
@@ -333,7 +333,8 @@ setInterval(() => {
 }, 3000);
 ```
 
-<aside>
+---
+
 🐙
 
 **중요한 변경사항**
@@ -342,10 +343,10 @@ setInterval(() => {
 
 클라이언트에서 저장 요청을 보내면 안되는 이유는 CRDT를 사용하는 이유와 같습니다. 요청의 충돌이 나기 때문에, YJS를 통해 충돌이 해결된 값을 서버에서 `observe`해서 변화가 생기면 이를 저장해주는 식으로 되어야할 것 같습니다. 이를 위해 YJS-DB 혹은 YJS-REDIS를 연결해주는 어댑터 라이브러리를 사용할 수도 있을 것 같구요..!
 
-</aside>
+---
 
 ## 마치며
 
 간단한 가이드다보니 더 넣지 못한 내용들도 있습니다.. 예를 들어 상태를 저장하기 위해 Y.Map을 사용했지만 그 외의 대부분의 데이터 구조도 지원합니다 (Array, Text). 또 유지될 필요가 없는 상태를 위해서는 `Awareness`를 사용합니다. 
 
-[[YJS, Sockets, React Flow](https://www.notion.so/YJS-Sockets-React-Flow-e4f636452f974b6face53366d408e1ea?pvs=21)](https://www.notion.so/YJS-Sockets-React-Flow-e4f636452f974b6face53366d408e1ea?pvs=21) 에 간단하게 적어두긴 했었는데.. 우선은 이정도면 더 학습해보시는데에는 큰 문제가 없을 것 같습니다. 👏🏻👏🏻
+[[YJS, Sockets, React Flow]]에 간단하게 적어두긴 했었는데.. 우선은 이정도면 더 학습해보시는데에는 큰 문제가 없을 것 같습니다. 👏🏻👏🏻

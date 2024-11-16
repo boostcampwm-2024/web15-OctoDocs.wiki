@@ -91,8 +91,10 @@
 <div markdown="1">
 
 <!-- 여기에 위키, 학습정리 링크를 넣어주세요 -->
-[[Novel이란?|Novel이란?]] <br>
+[[Novel이란?]] <br>
+[[Novel 스타일링 문제]] <br>
 [[NCloud CI CD 구축]] <br>
+[[BE 개발 스택과 기술적 고민]] <br>
 [[private key로 원격 서버 접근]] <br>
 [[Yorkie와 Novel editor 연동]] <br>
 [YJS, Websocket, React-Flow](https://djk0128.notion.site/YJS-13bff3be3e8a80b0bea5dc8e568b79d1) <br>

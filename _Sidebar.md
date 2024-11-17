@@ -129,6 +129,7 @@
 <!-- 여기에 트러블슈팅 로그 링크를 넣어주세요 -->
 
 [[node, yarn 버전 충돌 이슈]] <br>
+[[monorepo 변경 후 DataSource 주입 실패]] <br>
 
 </div>
 </details>

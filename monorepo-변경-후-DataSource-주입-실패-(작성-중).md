@@ -142,7 +142,8 @@ package.json에 workspace를 정의하여 apps 디렉토리 내부의 모든 디
 
 저희 프로젝트에서는 apps라는 디렉토리 내부에 backend와 frontend workspace를 생성했고 각 workspace 내부에는 package.json이 존재합니다.
 
-![image](https://github.com/user-attachments/assets/c5cf910f-fd9a-4bc9-96ef-db61e5fe5c76)
+<img src="hhttps://github.com/user-attachments/assets/c5cf910f-fd9a-4bc9-96ef-db61e5fe5c76" width="500" />
+
 
 이 상태에서 backend 디렉토리에 typeorm을 설치해보겠습니다.
 
@@ -168,7 +169,7 @@ node.js가 패키지를 import 하는 과정을 생각해보면 쉽게 이해할
 
 typeorm 1.0.0 버전은 hoisting이 발생하여 루트 디렉토리 내부에 설치되고 typeorm 2.0.0 버전은 backend 디렉토리 내부에 설치됩니다.
 
-![image](https://github.com/user-attachments/assets/8c3434c2-8dfa-49b5-8548-5cc8cbed207f)
+<img src="https://github.com/user-attachments/assets/8c3434c2-8dfa-49b5-8548-5cc8cbed207f" width="500" />
 
 
 backend 디렉토리는 가장 가까운 node_modules를 참고하기 때문에 2.0.0 버전을 import 하고 다른 workspace에서는 루트 디렉토리의 1.0.0 버전을 import 하게 됩니다.
@@ -178,3 +179,50 @@ backend 디렉토리는 가장 가까운 node_modules를 참고하기 때문에 
 1. @nestjs/typeorm은 typeorm을 import 하여 DataSource를 의존성 주입할 수 있게 도와준다. 
 2. monorepo에서 의존성을 설치하면 hoisting이 발생하여 루트 디렉토리에 생성된다.
 3. 이미 생성된 패키지의 다른 버전을 생성하면 해당 workspace 디렉토리 내부에 생성된다.
+
+### 이슈 원인
+
+monorepo 구조로 변경한 뒤 DataSource 주입이 되지 않았던 이유는 서로 다른 버전의 typeorm이 루트 디렉토리와 backend 디렉토리 내부에 존재했기 때문입니다.
+
+그런데 @nestjs/typeorm의 경우 오직 루트 디렉토리에만 존재했습니다.
+
+<img src="https://github.com/user-attachments/assets/558e13a6-5ecc-4944-bbd5-a703cc7d4eb3" width="500" />
+
+
+@nestjs/typeorm은 내부적으로 typeorm을 import 하여 사용합니다.
+
+즉 @nestjs/typeorm 패키지를 사용하여 데이터베이스 설정을 했을 때 @nestjs/typeorm은 가장 가까운 루트 디렉토리의 typeorm의 DataSource를 생성하여 DI 컨테이너에 등록합니다.
+
+DataSource를 성공적으로 주입하기 위해서는 루트 디렉토리 typeorm의 DataSource를 사용해야 합니다.
+
+하지만 backend 디렉토리에서 typeorm을 import 할 경우 루트 디렉토리가 아닌 가장 가까운 backend 디렉토리에 설치된 DataSource를 가져옵니다.
+
+루트 디렉토리 DataSource와 백엔드 디렉토리 DataSource는 분명히 다른 클래스이기 때문에 주입에 실패하는 현상이 발생한 것이었습니다.
+
+이제 다시 node repository 코드를 봅시다.
+
+**apps/backend/src/node/node.repository.ts**
+```ts
+import { DataSource, Repository } from 'typeorm';
+import { Node } from './node.entity';
+import { Injectable } from '@nestjs/common';
+
+@Injectable()
+export class NodeRepository extends Repository<Node> {
+  constructor(private dataSource: DataSource) {
+    super(Node, dataSource.createEntityManager());
+  }
+
+  async findById(id: number): Promise<Node | null> {
+    return await this.findOneBy({ id });
+  }
+}
+
+```
+
+위에서 DataSource는 백엔드 디렉토리 내부 node_modules의 typeorm에서 가져온 것이지만 DI 컨테이너에 등록된 DataSource는 루트 디렉토리 내부 node_modules의 typeorm에서 가져온 것이기 때문에 주입에 실패합니다.
+
+<img src="https://github.com/user-attachments/assets/40b9c864-4158-45d4-b782-8287bf52db0f" width="1000" />
+
+### 해결 방안 
+

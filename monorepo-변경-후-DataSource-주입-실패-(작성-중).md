@@ -125,38 +125,51 @@ export class NodeRepository extends Repository<Node> {
 
 실제로 위 코드에서 DataSource는 의존성 주입이 잘 되었으나 monorepo로 변경한 다음 의존성 주입이 이루어지지 않았습니다.
 
-### monorepo 구조
+workspace가 생기면서 의존성에 문제가 생긴 것으로 추측하였고 정확한 원인 파악을 위해 monorepo의 hoisting에 대해 알아야 합니다.
+
+### monorepo hoisting
 
 package.json에 workspace를 정의하여 apps 디렉토리 내부의 모든 디렉토리는 workspace로 인식합니다.
 
 ```json
-{
-  "name": "octodocs",
-  "version": "1.0.0",
-  "main": "index.js",
-  "repository": "https://github.com/boostcampwm-2024/web15-OctoDocs.git",
-  "author": "ez <105545215+ezcolin2@users.noreply.github.com>",
-  "license": "MIT",
-  "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "start": "node apps/backend/dist/main.js",
-    "lint": "turbo run lint",
-    "test": "turbo run test"
-  },
-  "dependencies": {
-    "turbo": "^2.3.0"
-  },
-  "private": true,
+{ ...
   "workspaces": [
     "apps/*"
   ],
-  "packageManager": "yarn@1.22.22"
+  ...
 }
 ```
 
-그리고 turbo를 사용하였습니다.
+저희 프로젝트에서는 apps라는 디렉토리 내부에 backend와 frontend workspace를 생성했고 각 workspace 내부에는 package.json이 존재합니다.
 
-turbo를 설치 후 패키지를 설치하면 각 workspace 내부에 node_modules가 생성되고 
+![image](https://github.com/user-attachments/assets/c5cf910f-fd9a-4bc9-96ef-db61e5fe5c76)
 
+이 상태에서 backend 디렉토리에 typeorm을 설치해보겠습니다.
+
+```bash
+yarn add typeorm
+```
+
+typeorm을 backend 디렉토리에서 생성했지만 backend 디렉토리 내부의 node_modules에 존재하지 않고 루트 디렉토리 내부의 node_modules에 존재하는 것을 확인할 수 있습니다.
+
+이렇게 monorepo를 구성할 때 종속성이 루트 디렉토리에 설치되는 것을 hoisting이라고 합니다.
+
+그렇다면 backend 디렉토리에서는 어떻게 루트 디렉토리에 있는 패키지를 사용할 수 있을까요?
+
+node.js에서는 module을 import 할 때 현재 디렉토리부터 부모 디렉토리를 거쳐 루트 디렉토리까지 모든 node_modules를 확인합니다.
+
+즉 backend 디렉토리 내부의 node_modules에는 패키지가 존재하지 않지만 루트 디렉토리의 node_modules에는 패키지가 존재하기 때문에 해당 패키지를 import 할 수 있습니다.
+
+그렇다면 backend 디렉토리 내부에서 이미 설치한 패키지와 다른 버전의 패키지를 동일하게 설치한다면 어떻게 될까요?
+
+typeorm 1.0.0 버전을 설치하고 typeorm 2.0.0 버전을 설치한다면 어떻게 될까요?
+
+node.js가 패키지를 import 하는 과정을 생각해보면 쉽게 이해할 수 있습니다.
+
+typeorm 1.0.0 버전은 hoisting이 발생하여 루트 디렉토리 내부에 설치되고 typeorm 2.0.0 버전은 backend 디렉토리 내부에 설치됩니다.
+
+![image](https://github.com/user-attachments/assets/8c3434c2-8dfa-49b5-8548-5cc8cbed207f)
+
+
+backend 디렉토리는 가장 가까운 node_modules를 참고하기 때문에 2.0.0 버전을 import 하고 다른 workspace에서는 루트 디렉토리의 1.0.0 버전을 import 하게 됩니다.
 

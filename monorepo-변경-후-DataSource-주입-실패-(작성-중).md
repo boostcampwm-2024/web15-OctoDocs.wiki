@@ -142,7 +142,7 @@ package.json에 workspace를 정의하여 apps 디렉토리 내부의 모든 디
 
 저희 프로젝트에서는 apps라는 디렉토리 내부에 backend와 frontend workspace를 생성했고 각 workspace 내부에는 package.json이 존재합니다.
 
-<img src="hhttps://github.com/user-attachments/assets/c5cf910f-fd9a-4bc9-96ef-db61e5fe5c76" width="500" />
+<img src="https://github.com/user-attachments/assets/c5cf910f-fd9a-4bc9-96ef-db61e5fe5c76" width="300" />
 
 
 이 상태에서 backend 디렉토리에 typeorm을 설치해보겠습니다.
@@ -150,12 +150,16 @@ package.json에 workspace를 정의하여 apps 디렉토리 내부의 모든 디
 ```bash
 yarn add typeorm
 ```
+<img src="https://github.com/user-attachments/assets/4c0423a3-86de-4acf-aaa1-20cc356c82f4" width="500" />
 
 typeorm을 backend 디렉토리에서 생성했지만 backend 디렉토리 내부의 node_modules에 존재하지 않고 루트 디렉토리 내부의 node_modules에 존재하는 것을 확인할 수 있습니다.
 
 이렇게 monorepo를 구성할 때 종속성이 루트 디렉토리에 설치되는 것을 hoisting이라고 합니다.
 
 그렇다면 backend 디렉토리에서는 어떻게 루트 디렉토리에 있는 패키지를 사용할 수 있을까요?
+
+<img src="https://github.com/user-attachments/assets/898debd8-af22-4ed5-ac2c-400543b67ec8" width="500" />
+
 
 node.js에서는 module을 import 할 때 현재 디렉토리부터 부모 디렉토리를 거쳐 루트 디렉토리까지 모든 node_modules를 확인합니다.
 
@@ -167,10 +171,9 @@ typeorm 1.0.0 버전을 설치하고 typeorm 2.0.0 버전을 설치한다면 어
 
 node.js가 패키지를 import 하는 과정을 생각해보면 쉽게 이해할 수 있습니다.
 
-typeorm 1.0.0 버전은 hoisting이 발생하여 루트 디렉토리 내부에 설치되고 typeorm 2.0.0 버전은 backend 디렉토리 내부에 설치됩니다.
-
 <img src="https://github.com/user-attachments/assets/8c3434c2-8dfa-49b5-8548-5cc8cbed207f" width="500" />
 
+typeorm 1.0.0 버전은 hoisting이 발생하여 루트 디렉토리 내부에 설치되고 typeorm 2.0.0 버전은 backend 디렉토리 내부에 설치됩니다.
 
 backend 디렉토리는 가장 가까운 node_modules를 참고하기 때문에 2.0.0 버전을 import 하고 다른 workspace에서는 루트 디렉토리의 1.0.0 버전을 import 하게 됩니다.
 

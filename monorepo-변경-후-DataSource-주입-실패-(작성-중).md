@@ -173,3 +173,8 @@ typeorm 1.0.0 버전은 hoisting이 발생하여 루트 디렉토리 내부에 �
 
 backend 디렉토리는 가장 가까운 node_modules를 참고하기 때문에 2.0.0 버전을 import 하고 다른 workspace에서는 루트 디렉토리의 1.0.0 버전을 import 하게 됩니다.
 
+그렇다면 지금까지 학습한 내용을 정리해보겠습니다. 
+
+1. @nestjs/typeorm은 typeorm을 import 하여 DataSource를 의존성 주입할 수 있게 도와준다. 
+2. monorepo에서 의존성을 설치하면 hoisting이 발생하여 루트 디렉토리에 생성된다.
+3. 이미 생성된 패키지의 다른 버전을 생성하면 해당 workspace 디렉토리 내부에 생성된다.

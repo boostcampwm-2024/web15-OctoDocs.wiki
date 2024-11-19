@@ -268,3 +268,11 @@ export class NodeRepository extends Repository<Node> {
 
 혹시나 해서 yarn이 아닌 npm으로 설치했더니 이번에는 중복 설치가 발생하지 않고 루트 디렉토리에만 typeorm이 설치가 되어 DataSource가 정상적으로 주입되었습니다.
 
+
+# 참고 
+https://toss.tech/article/node-modules-and-yarn-berry
+https://toss.tech/article/lightning-talks-package-manager
+https://medium.com/@designdevelop/yarn-workspaces-%EB%AA%A8%EB%85%B8%EB%A0%88%ED%8F%AC-%EB%8F%84%EC%9E%85%EA%B8%B0-c0310ca41c0e
+https://docs.nestjs.com/techniques/database
+https://classic.yarnpkg.com/blog/2018/02/15/nohoist/
+

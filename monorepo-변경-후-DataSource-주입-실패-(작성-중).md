@@ -229,3 +229,42 @@ export class NodeRepository extends Repository<Node> {
 
 ### 해결 방안 
 
+해결 방안은 간단합니다. 
+
+@nestjs/typeorm이 사용하는 typeorm과 백엔드 디렉토리에서 사용하는 typeorm을 같은 것을 사용하면 됩니다.
+
+첫 번째 시도한 방법입니다.
+
+nest.js에게 의존성 주입을 맡기지 않고 DataSource를 주입합니다.
+
+```ts
+import { DataSource, Repository } from 'typeorm';
+import { Node } from './node.entity';
+import { Injectable } from '@nestjs/common';
+import { InjectDataSource } from '@nestjs/typeorm';
+
+@Injectable()
+export class NodeRepository extends Repository<Node> {
+  constructor(@InjectDataSource() private dataSource: DataSource) {
+    super(Node, dataSource.createEntityManager());
+  }
+
+  async findById(id: number): Promise<Node | null> {
+    return await this.findOneBy({ id });
+  }
+}
+
+@nestjs/typeorm에서 InjectDataSource를 통해 DataSource를 주입하면 이 DataSource는 자연스럽게 @nestjs/typeorm이 존재하는 위치의 node_modules부터 탐색하기 때문에 같은 DataSource를 사용하게 됩니다.
+
+```
+
+하지만 이는 임시방편이고 근본적인 해결책은 아닙니다.
+
+근본적으로 해결하기 위해서는 @nestjs/typeorm과 backend 디렉토리가 사용하는 typeorm을 통일시켜야 합니다.
+
+처음에는 루트 package.json과 backend package.json에 버전이 다른 typeorm이 설치되었을 것이라고 생각했습니다.
+
+하지만 오직 backend package.json에만 typeorm이 존재했습니다.
+
+혹시나 해서 yarn이 아닌 npm으로 설치했더니 이번에는 중복 설치가 발생하지 않고 루트 디렉토리에만 typeorm이 설치가 되어 DataSource가 정상적으로 주입되었습니다.
+

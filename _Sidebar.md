@@ -130,7 +130,7 @@
 
 [[node, yarn 버전 충돌 이슈]] <br>
 [[monorepo 변경 후 DataSource 주입 실패 (작성 중)]] <br>
-
+[[원격 서버 정적 파일 오류]] <br>
 </div>
 </details>
 

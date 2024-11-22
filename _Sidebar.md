@@ -120,7 +120,7 @@
 <summary> <strong> 👷🏻 기술적 도전 </strong> </summary>
 <div markdown="1">
 
-- Work In Place...
+- Work In Progress...
 <!-- 여기에 기술적 도전 링크를 넣어주세요 -->
 
 </div>

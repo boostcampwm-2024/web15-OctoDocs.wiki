@@ -86,7 +86,7 @@
 
 ## 개발 문서
 
-[[ API 명세|API 명세]] <br>
+[ API 명세 ](http://211.188.48.107:3000/api) <br>
 [[ WebSocket 명세|WebSocket 명세]] <br>
 
 <details>

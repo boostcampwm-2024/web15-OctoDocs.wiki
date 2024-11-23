@@ -438,13 +438,15 @@ bootstrap();
 - .env
 
 ```tsx
-NAVER_CLIENT_ID=cvN7tq6pHJ_x0IuoX9gO
-NAVER_CLIENT_SECRET=bXhJxJ4vmc
-NAVER_CALLBACK_URL=http://localhost:3000/api/auth/naver/callback
+NAVER_CLIENT_ID=***...
+NAVER_CLIENT_SECRET=***...
+NAVER_CALLBACK_URL=http://localhost:3000/api/auth/naver/callback 
+// 프런트엔드랑 연결하고 수정해야함
 
-KAKAO_CLIENT_ID=9fbae03e704123d5364096053b7dc864
-KAKAO_CLIENT_SECRET=pQV6RK9W0LHirOYiOw9jKdGpP92EtnSf
+KAKAO_CLIENT_ID=***...
+KAKAO_CLIENT_SECRET=***...
 KAKAO_CALLBACK_URL=http://localhost:3000/api/auth/kakao/callback
+// 프런트엔드랑 연결하고 수정해야함
 ```
 
 ### 8. 테스트

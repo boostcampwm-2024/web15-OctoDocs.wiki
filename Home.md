@@ -1,3 +1,7 @@
+
+![Sprint 34](https://github.com/user-attachments/assets/b2a0b782-22ad-4508-8b7a-5f98a7e1624b)
+
+
 ## 🧸 팀원 소개
 
 

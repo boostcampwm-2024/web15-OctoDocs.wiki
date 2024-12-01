@@ -6,7 +6,7 @@
 
 아래 그림에서 볼 수 있듯 yjs 라이브러리는 충돌 문제를 해결해주고 클라이언트마다 YDoc이라는 Document를 공유하여 실시간 문서 편집을 구현할 수 있습니다.
 
-![image](https://github.com/user-attachments/assets/23eebb29-63a2-472d-9367-2871ea646ccb)
+<img src="https://github.com/user-attachments/assets/23eebb29-63a2-472d-9367-2871ea646ccb" width="600px">
 
 yjs는 내부적으로 CRDT라는 알고리즘을 사용합니다.
 
@@ -32,7 +32,8 @@ CRDT 알고리즘은 OT 알고리즘과 달리 중앙 서버의 부하를 줄이
 
 setInterval을 통해 주기적으로 Y Document의 모든 값을 가져와서 데이터베이스에 저장하는 방식입니다.
 
-![image](https://github.com/user-attachments/assets/4d7bc366-b694-4cbd-af45-508a2cc60efa)
+<img src="https://github.com/user-attachments/assets/4d7bc366-b694-4cbd-af45-508a2cc60efa" width="600px">
+
 
 하지만 다음과 같은 문제점이 존재합니다.
 
@@ -40,7 +41,8 @@ setInterval을 통해 주기적으로 Y Document의 모든 값을 가져와서 �
 
 저희 프로젝트는 다양한 문서가 존재할 수 있기 때문에 변경 사항이 없는 문서의 갱신이 발생한다면 굉장히 비효율적인 작업이 됩니다.
 
-![image](https://github.com/user-attachments/assets/9eb4387e-f865-4753-8a38-5613642bd309)
+<img src="https://github.com/user-attachments/assets/9eb4387e-f865-4753-8a38-5613642bd309" width="600px">
+
 
 그렇다고 매번 문서마다 변경 사항 여부를 판단해서 데이터베이스에 저장한다면 역시 비효율적인 작업이 될 것이라고 생각했습니다.
 
@@ -48,7 +50,7 @@ setInterval을 통해 주기적으로 Y Document의 모든 값을 가져와서 �
 
 WAS의 변경 사항을 새로 배포하기 위해 서버를 내린다면 interval 동안 발생한 변경 사항은 데이터베이스에 반영되지 않습니다.
 
-![image](https://github.com/user-attachments/assets/34c076b2-dcf0-4f2b-ab90-e6bf45ac5feb)
+<img src="https://github.com/user-attachments/assets/34c076b2-dcf0-4f2b-ab90-e6bf45ac5feb" width="600px">
 
 즉, 저희는 두 가지를 구현해야 했습니다.
 
@@ -69,7 +71,7 @@ rabbitMQ를 사용하면 위에서 나온 두 가지 문제점을 해결할 수 
 
 **두 번째, WAS와 독립적으로 운영되는 서비스이기 때문에 WAS가 멈추더라도 메시지 정보는 여전히 큐에 남아있고 WAS가 다시 동작할 때 메시지들을 잃어버리지 않고 데이터베이스에 반영할 수 있습니다.**
 
-![image](https://github.com/user-attachments/assets/f9310046-5672-4e49-ac8c-7d3cea1f6cc4)
+<img src="https://github.com/user-attachments/assets/f9310046-5672-4e49-ac8c-7d3cea1f6cc4" width="600px">
 
 저희의 목적 달성을 위해 rabbitMQ를 도입하는 것은 합리적인 것처럼 보입니다.
 
@@ -89,9 +91,10 @@ rabbitMQ를 사용하면 위에서 나온 두 가지 문제점을 해결할 수 
 
 그런데 문서의 특성을 살펴본다면 모든 변경 사항에 대해서 데이터베이스에 갱신을 할 필요는 없습니다.
 
+
 아래 그림처럼 여러 번의 변경이 발생했다면 가장 마지막에 있는 값만 저장해도 충분합니다.
 
-![image](https://github.com/user-attachments/assets/db505b0c-267e-422d-a584-119608b57597)
+<img src="https://github.com/user-attachments/assets/db505b0c-267e-422d-a584-119608b57597" width="600px">
 
 물론 redo나 undo 기능을 사용한다면 변경 내역이 필요할지도 모릅니다.
 
@@ -117,11 +120,12 @@ JSON이랑 비슷한 형태로 저장할 수 있기 때문에 페이지 정보�
 
 해당 페이지가 이미 redis에 존재한다면 페이지 아이디에 해당하는 key에 값을 덮어 씌워버리는 거죠
 
-![image](https://github.com/user-attachments/assets/e90e5f85-69e5-4b5b-b13f-df011b879620)
+<img src="https://github.com/user-attachments/assets/e90e5f85-69e5-4b5b-b13f-df011b879620" width="600px">
 
 그리고 주기적으로 redis에 있는 모든 값을 제거한 뒤 데이터베이스에 반영합니다.
 
-![image](https://github.com/user-attachments/assets/3115091b-0e35-4e9a-9616-4788db9ef138)
+<img src="hhttps://github.com/user-attachments/assets/3115091b-0e35-4e9a-9616-4788db9ef138" width="600px">
+
 
 이렇게 구현하면 위에서 언급했던 두 가지 문제점과 rabbitMQ의 문제점을 보완할 수 있습니다.
 

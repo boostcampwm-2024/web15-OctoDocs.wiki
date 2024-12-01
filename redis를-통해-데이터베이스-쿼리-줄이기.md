@@ -124,7 +124,7 @@ JSON이랑 비슷한 형태로 저장할 수 있기 때문에 페이지 정보�
 
 그리고 주기적으로 redis에 있는 모든 값을 제거한 뒤 데이터베이스에 반영합니다.
 
-<img src="hhttps://github.com/user-attachments/assets/3115091b-0e35-4e9a-9616-4788db9ef138" width="600px">
+<img src="https://github.com/user-attachments/assets/3115091b-0e35-4e9a-9616-4788db9ef138" width="600px">
 
 
 이렇게 구현하면 위에서 언급했던 두 가지 문제점과 rabbitMQ의 문제점을 보완할 수 있습니다.

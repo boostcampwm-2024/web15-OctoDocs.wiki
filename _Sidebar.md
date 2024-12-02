@@ -95,7 +95,7 @@
 
 ## 개발 문서
 
-[ API 명세 ](http://211.188.48.107:3000/api) <br>
+[ API 명세 ](https://octodocs.site/api) <br>
 
 <details>
 <summary> <strong> 📖 위키와 학습정리 </strong> </summary>

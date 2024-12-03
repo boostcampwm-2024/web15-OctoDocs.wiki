@@ -6,6 +6,70 @@
 [[🧈 이슈, PR 컨벤션|이슈, PR 컨벤션]] <br>
 [[🥞 브랜치 전략|브랜치 전략]] <br>
 
+## 개발 문서
+
+[ API 명세 ](https://octodocs.site/api) <br>
+
+<details>
+<summary> <strong> 📖 위키와 학습정리 </strong> </summary>
+<div markdown="1">
+
+<!-- 여기에 위키, 학습정리 링크를 넣어주세요 -->
+[[Novel이란?]] <br>
+[[Novel 스타일링 문제]] <br>
+[[에디터 저장 및 고려 사항들]] <br>
+[[NCloud CI CD 구축]] <br>
+[[BE 개발 스택과 기술적 고민]] <br>
+[[private key로 원격 서버 접근]] <br>
+[[Yorkie와 Novel editor 연동]] <br>
+[YJS, Websocket, React-Flow](https://djk0128.notion.site/YJS-13bff3be3e8a80b0bea5dc8e568b79d1) <br>
+[YJS, Socket.io](https://djk0128.notion.site/YJS-SocketIO-13fff3be3e8a8073bd2cdebe26aa86f1?pvs=4) <br>
+[[Nest.js Swagger 사용법]] <br>
+[[WebSocket과 Socket.io에 대해 간단히 알아보기]] <br>
+[[Type‐Safety한 Tailwind Props 타입 관리]] <br>
+[[nCloud 서버, VPC 만들고 설정]] <br>
+[[monorepo로 변경]] <br>
+[[YJS 가이드 근데 이제 Socket.io를 곁들인]] <br>
+[[rabbit mq 사용법]] <br>
+[[passport로 oAuth 로그인 회원가입 구현]] <br>
+[[JWT로 인증 인가 구현]] <br>
+[[redis stream이란?]] <bt>
+
+</div>
+</details>
+
+<details>
+<summary> <strong> 👷🏻 기술적 도전 </strong> </summary>
+<div markdown="1">
+
+<!-- 여기에 기술적 도전 링크를 넣어주세요 -->
+
+
+[[실시간 편집 구현 과정]] <br>
+[[소켓으로 인한 상태관리의 복잡성과 데이터 흐름 변경]] <br>
+[[FE 프로젝트 구조 개선 과정]] <br>
+[[드래그 이벤트 발생 시 생기는 쿼리 최적화]] <br>
+[[redis를 통해 데이터베이스 쿼리 줄이기]] <br>
+[[개발 환경, 배포 환경 및 CI/CD에 대한 개선 과정]] <br>
+[[ RedLock으로 동시성 제어]]
+
+</div>
+</details>
+
+
+<details>
+<summary> <strong> 🚧 트러블슈팅 </strong> </summary>
+<div markdown="1">
+
+<!-- 여기에 트러블슈팅 로그 링크를 넣어주세요 -->
+
+[[node, yarn 버전 충돌 이슈]] <br>
+[[monorepo 변경 후 DataSource 주입 실패 (작성 중)]] <br>
+[[원격 서버 정적 파일 오류]] <br>
+</div>
+</details>
+
+
 ## 기록 모음
 <details>
 <summary> <strong> 🌤️ 데일리 스크럼 </strong> </summary>
@@ -93,66 +157,4 @@
 </div>
 </details>
 
-## 개발 문서
-
-[ API 명세 ](https://octodocs.site/api) <br>
-
-<details>
-<summary> <strong> 📖 위키와 학습정리 </strong> </summary>
-<div markdown="1">
-
-<!-- 여기에 위키, 학습정리 링크를 넣어주세요 -->
-[[Novel이란?]] <br>
-[[Novel 스타일링 문제]] <br>
-[[에디터 저장 및 고려 사항들]] <br>
-[[NCloud CI CD 구축]] <br>
-[[BE 개발 스택과 기술적 고민]] <br>
-[[private key로 원격 서버 접근]] <br>
-[[Yorkie와 Novel editor 연동]] <br>
-[YJS, Websocket, React-Flow](https://djk0128.notion.site/YJS-13bff3be3e8a80b0bea5dc8e568b79d1) <br>
-[YJS, Socket.io](https://djk0128.notion.site/YJS-SocketIO-13fff3be3e8a8073bd2cdebe26aa86f1?pvs=4) <br>
-[[Nest.js Swagger 사용법]] <br>
-[[WebSocket과 Socket.io에 대해 간단히 알아보기]] <br>
-[[Type‐Safety한 Tailwind Props 타입 관리]] <br>
-[[nCloud 서버, VPC 만들고 설정]] <br>
-[[monorepo로 변경]] <br>
-[[YJS 가이드 근데 이제 Socket.io를 곁들인]] <br>
-[[rabbit mq 사용법]] <br>
-[[passport로 oAuth 로그인 회원가입 구현]] <br>
-[[JWT로 인증 인가 구현]] <br>
-[[redis stream이란?]] <bt>
-
-</div>
-</details>
-
-<details>
-<summary> <strong> 👷🏻 기술적 도전 </strong> </summary>
-<div markdown="1">
-
-<!-- 여기에 기술적 도전 링크를 넣어주세요 -->
-
-
-[[실시간 편집 구현 과정]] <br>
-[[소켓으로 인한 상태관리의 복잡성과 데이터 흐름 변경]] <br>
-[[FE 프로젝트 구조 개선 과정]] <br>
-[[드래그 이벤트 발생 시 생기는 쿼리 최적화]] <br>
-[[redis를 통해 데이터베이스 쿼리 줄이기]] <br>
-[[개발 환경, 배포 환경 및 CI/CD에 대한 개선 과정]] <br>
-[[ RedLock으로 동시성 제어]]
-
-</div>
-</details>
-
-
-<details>
-<summary> <strong> 🚧 트러블슈팅 </strong> </summary>
-<div markdown="1">
-
-<!-- 여기에 트러블슈팅 로그 링크를 넣어주세요 -->
-
-[[node, yarn 버전 충돌 이슈]] <br>
-[[monorepo 변경 후 DataSource 주입 실패 (작성 중)]] <br>
-[[원격 서버 정적 파일 오류]] <br>
-</div>
-</details>
 

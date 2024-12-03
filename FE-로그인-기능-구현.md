@@ -86,3 +86,14 @@ res.cookie('refreshToken', refreshToken, {
   maxAge: WEEK,
 });
 ```
+
+<br/><br/>
+
+## ✅ Tanstack query를 이용한 로그인 상태 관리
+
+원래는 `accessToken`을 전역 상태로 관리하려고 했다.
+
+`accessToken`을 전역 상태로 관리하기 위해서는 토큰을 `URL Parameter`이나 `response body`로 전달받아 직접 클라이언트에 보관해야한다. 하지만 이는 보안상 문제가 있다고 판단돼서, 토큰을 `HttpOnly` 옵션의 쿠키로 전달 받았다.
+(`HttpOnly` 옵션의 쿠키는 클라이언트에서 자바스크립트 코드로 참조할 수 없다!!)
+
+`HttpOnly` 쿠키로 전달 받은 토큰을 클라이언트에서 관리할 수 없고, 로그인 상태도 결국 서버 상태에 가깝다고 생각해서 Tanstack Query로 관리하기로 했다.

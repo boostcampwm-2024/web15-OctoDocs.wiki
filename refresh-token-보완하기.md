@@ -2,8 +2,8 @@
 
 - 현재는 access Token, refresh Token이 같은 키를 이용하여 생성되며, jwtService만이 verify하여 검증하는 구조를 가지고 있어 refesh token의 의미가 딱히 없는 상태이다
 - refresh Token을 DB에 저장해야하는 이유는 다음과 같다
-    1. jwt secret key를 얻는 다면 access, refresh Token을 둘 다 위조해낼 수 있는 상황이다. access Token은 1시간 정도의 유효기간을 가지고 있어 보안에 크게 위협이 되지 않지만, 유효기간이 긴 refresh Token과 같은 경우에는 문제가 된다. 따라서 사용자의 유효한 refresh Token을 사용자 별로 하나로 특정해 놓는 것이 보안상 좋다.
-    2. jwt는 Stateless 원칙으로, 인증 후 토큰 폐기가 어렵다. 하지만 refresh Token을 DB에서 직접 관리한다면 로그아웃 등 기타 정책에 의해 Token을 DB에서 폐기함으로써 특정 토큰을 관리할 수 있다.
+    1. **jwt secret key를 얻는 다면 access, refresh Token을 둘 다 위조해낼 수 있는 상황**이다. access Token은 1시간 정도의 유효기간을 가지고 있어 보안에 크게 위협이 되지 않지만, 유효기간이 긴 refresh Token과 같은 경우에는 문제가 된다. 따라서 사용자의 유효한 refresh Token을 사용자 별로 하나로 특정해 놓는 것이 보안상 좋다.
+    2. jwt는 Stateless 원칙으로, 인증 후 토큰 폐기가 어렵다. 하지만 refresh Token을 DB에서 직접 관리한다면 **서버 다운 등의 이유로 사용자들의 로그아웃을 직접 실행해야 할 경우, Token을 DB에서 폐기함으로써 특정 토큰을 관리**할 수 있다.
 - 하지만 이렇게 구현할 경우, 사용자별로 refresh token은 하나씩만 특정되기 때문에 여러 브라우저에서 동시에 로그인을 한 상태로 진행하지 못한다는 단점이 있다.
     
     → 하지만 문서편집 및 생산성 도구를 여러 브라우저에서 사용하는 경우는 드물다는 판단하에 보안성을 발전시키기 위해 Refresh Token을 DB에서 관리하기로 했다.

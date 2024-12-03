@@ -102,7 +102,7 @@
 </div>
 </details>
 <details>
-<summary> <strong>⚓️ 발표 후 사용자 피드백 </strong> </summary>
+<summary> <strong>⚓️ 사용자 피드백과 버그, 개선/해결 기록 </strong> </summary>
 <div markdown="1">
 
 <!-- 여기에 주차별 사용자 피드백을 넣어주세요 -->

@@ -8,7 +8,7 @@
 
 ## 개발 문서
 
-[ API 명세 ](https://octodocs.site/api) <br>
+[ 🗃️ API 명세 ](https://octodocs.site/api) <br>
 
 <details>
 <summary> <strong> 👷🏻 기술적 도전 </strong> </summary>

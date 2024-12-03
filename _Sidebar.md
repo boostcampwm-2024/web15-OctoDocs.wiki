@@ -1,14 +1,22 @@
-## 팀 문화
 
-[[🧸 팀원 소개|Home]] <br>
-[[⛺️ 그라운드 룰|그라운드 룰]] <br>
-[[🍞 커밋 컨벤션|커밋 컨벤션]] <br>
-[[🧈 이슈, PR 컨벤션|이슈, PR 컨벤션]] <br>
-[[🥞 브랜치 전략|브랜치 전략]] <br>
 
 ## 개발 문서
 
-[ 🗃️ API 명세 ](https://octodocs.site/api) <br>
+<details>
+<summary> <strong>⚓️ 사용자 피드백과 버그 기록 </strong> </summary>
+<div markdown="1">
+
+<!-- 여기에 주차별 사용자 피드백을 넣어주세요 -->
+[[3️⃣ 3주차 사용자 피드백|3️⃣ 3주차 사용자 피드백]] <br>
+[[3️⃣ 3주차 사용자 피드백 반영 기록|3️⃣ 3주차 사용자 피드백 반영 기록]] <br>
+[[4️⃣ 4주차 사용자 피드백|4️⃣ 4주차 사용자 피드백]] <br>
+[[4️⃣ 4주차 사용자 피드백 반영 기록|4️⃣ 4주차 사용자 피드백 반영 기록]] <br>
+[[5️⃣ 5주차 버그 기록|5️⃣ 5주차 버그 기록]] <br>
+[[5️⃣ 5주차 버그 해결 기록|5️⃣ 5주차 버그 해결 기록]] <br>
+
+</div>
+</details>
+
 
 <details>
 <summary> <strong> 👷🏻 기술적 도전 </strong> </summary>
@@ -29,18 +37,6 @@
 </div>
 </details>
 
-
-<details>
-<summary> <strong> 🚧 트러블슈팅 </strong> </summary>
-<div markdown="1">
-
-<!-- 여기에 트러블슈팅 로그 링크를 넣어주세요 -->
-
-[[node, yarn 버전 충돌 이슈]] <br>
-[[monorepo 변경 후 DataSource 주입 실패 (작성 중)]] <br>
-[[원격 서버 정적 파일 오류]] <br>
-</div>
-</details>
 
 <details>
 <summary> <strong> 📖 위키와 학습정리 </strong> </summary>
@@ -81,24 +77,33 @@
 </details>
 
 
-
-
-## 주차별 프로젝트 기록
-
 <details>
-<summary> <strong>⚓️ 사용자 피드백과 버그 기록 </strong> </summary>
+<summary> <strong> 🚧 트러블슈팅 </strong> </summary>
 <div markdown="1">
 
-<!-- 여기에 주차별 사용자 피드백을 넣어주세요 -->
-[[3️⃣ 3주차 사용자 피드백|3️⃣ 3주차 사용자 피드백]] <br>
-[[3️⃣ 3주차 사용자 피드백 반영 기록|3️⃣ 3주차 사용자 피드백 반영 기록]] <br>
-[[4️⃣ 4주차 사용자 피드백|4️⃣ 4주차 사용자 피드백]] <br>
-[[4️⃣ 4주차 사용자 피드백 반영 기록|4️⃣ 4주차 사용자 피드백 반영 기록]] <br>
-[[5️⃣ 5주차 버그 기록|5️⃣ 5주차 버그 기록]] <br>
-[[5️⃣ 5주차 버그 해결 기록|5️⃣ 5주차 버그 해결 기록]] <br>
+<!-- 여기에 트러블슈팅 로그 링크를 넣어주세요 -->
 
+[[node, yarn 버전 충돌 이슈]] <br>
+[[monorepo 변경 후 DataSource 주입 실패 (작성 중)]] <br>
+[[원격 서버 정적 파일 오류]] <br>
 </div>
 </details>
+
+[ 🗃️ API 명세 ](https://octodocs.site/api) <br>
+
+
+
+
+## 팀 문화
+
+[[🧸 팀원 소개|Home]] <br>
+[[⛺️ 그라운드 룰|그라운드 룰]] <br>
+[[🍞 커밋 컨벤션|커밋 컨벤션]] <br>
+[[🧈 이슈, PR 컨벤션|이슈, PR 컨벤션]] <br>
+[[🥞 브랜치 전략|브랜치 전략]] <br>
+
+
+## 그룹 기록
 
 <details>
 <summary> <strong>📢 발표 자료 </strong> </summary>
@@ -114,9 +119,6 @@
 
 </div>
 </details>
-
-## 그룹 기록
-
 
 <details>
 <summary> <strong> 🌤️ 데일리 스크럼 </strong> </summary>

@@ -89,12 +89,13 @@
 </div>
 </details>
 <details>
-<summary> <strong>⚓️ 사용자 피드백 </strong> </summary>
+<summary> <strong>⚓️ 발표 후 사용자 피드백 </strong> </summary>
 <div markdown="1">
 
 <!-- 여기에 주차별 사용자 피드백을 넣어주세요 -->
 [[3️⃣ 3주차 사용자 피드백|3️⃣ 3주차 사용자 피드백]] <br>
 [[4️⃣ 4주차 사용자 피드백|4️⃣ 4주차 사용자 피드백]] <br>
+[[5️⃣ 5주차 버그 기록|5️⃣ 5주차 버그 기록]] <br>
 
 </div>
 </details>

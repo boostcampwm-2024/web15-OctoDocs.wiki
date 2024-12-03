@@ -1,5 +1,3 @@
-
-
 ## 개발 문서
 
 <details>
@@ -89,9 +87,6 @@
 </div>
 </details>
 
-[ 🗃️ API 명세 ](https://octodocs.site/api) <br>
-
-
 
 
 ## 팀 문화
@@ -101,6 +96,7 @@
 [[🍞 커밋 컨벤션|커밋 컨벤션]] <br>
 [[🧈 이슈, PR 컨벤션|이슈, PR 컨벤션]] <br>
 [[🥞 브랜치 전략|브랜치 전략]] <br>
+[ 🗃️ API 명세 ](https://octodocs.site/api) <br>
 
 
 ## 그룹 기록

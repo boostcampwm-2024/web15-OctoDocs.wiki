@@ -67,8 +67,8 @@
 
 <strong> 🔑 인증, 인가, 보안 </strong> <br>
 [[passport로 oAuth 로그인 회원가입 구현]] <br>
-[[JWT로 인증 인가 구현]] <br>
 [[FE 로그인 기능 구현]] <br>
+[[JWT로 인증 인가 구현]] <br>
 [[JWT 쿠키로 사용하기]] <br>
 [[refresh token 보완하기]] <br>
 

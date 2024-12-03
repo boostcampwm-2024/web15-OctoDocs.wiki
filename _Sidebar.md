@@ -11,42 +11,6 @@
 [ API 명세 ](https://octodocs.site/api) <br>
 
 <details>
-<summary> <strong> 📖 위키와 학습정리 </strong> </summary>
-<div markdown="1">
-
-<!-- 여기에 위키, 학습정리 링크를 넣어주세요 -->
-[[Novel이란?]] <br>
-[[Novel 스타일링 문제]] <br>
-[[에디터 저장 및 고려 사항들]] <br>
-[[NCloud CI CD 구축]] <br>
-[[BE 개발 스택과 기술적 고민]] <br>
-[[private key로 원격 서버 접근]] <br>
-[[Yorkie와 Novel editor 연동]] <br>
-[YJS, Websocket, React-Flow](https://djk0128.notion.site/YJS-13bff3be3e8a80b0bea5dc8e568b79d1) <br>
-[YJS, Socket.io](https://djk0128.notion.site/YJS-SocketIO-13fff3be3e8a8073bd2cdebe26aa86f1?pvs=4) <br>
-[[Nest.js Swagger 사용법]] <br>
-[[WebSocket과 Socket.io에 대해 간단히 알아보기]] <br>
-[[Type‐Safety한 Tailwind Props 타입 관리]] <br>
-[[nCloud 서버, VPC 만들고 설정]] <br>
-[[monorepo로 변경]] <br>
-[[YJS 가이드 근데 이제 Socket.io를 곁들인]] <br>
-[[rabbit mq 사용법]] <br>
-
-<strong> 캐시, 최적화 </strong>
-[[redis stream이란?]] <br>
-
-
-<strong> 인증, 인가, 보안 </strong> 
-[[passport로 oAuth 로그인 회원가입 구현]] <br>
-[[JWT로 인증 인가 구현]] <br>
-[[JWT 쿠키로 사용하기]] <br>
-[[refresh token 보완하기]] <br>
-
-
-</div>
-</details>
-
-<details>
 <summary> <strong> 👷🏻 기술적 도전 </strong> </summary>
 <div markdown="1">
 
@@ -76,6 +40,46 @@
 [[원격 서버 정적 파일 오류]] <br>
 </div>
 </details>
+
+<details>
+<summary> <strong> 📖 위키와 학습정리 </strong> </summary>
+<div markdown="1">
+
+<!-- 여기에 위키, 학습정리 링크를 넣어주세요 -->
+
+<strong> 에디터 </strong> <br>
+[[Novel이란?]] <br>
+[[Novel 스타일링 문제]] <br>
+[[에디터 저장 및 고려 사항들]] <br>
+
+<strong> 실시간 협업, 통신 </strong> <br>
+[[Yorkie와 Novel editor 연동]] <br>
+[YJS, Websocket, React-Flow](https://djk0128.notion.site/YJS-13bff3be3e8a80b0bea5dc8e568b79d1) <br>
+[YJS, Socket.io](https://djk0128.notion.site/YJS-SocketIO-13fff3be3e8a8073bd2cdebe26aa86f1?pvs=4) <br>
+[[WebSocket과 Socket.io에 대해 간단히 알아보기]] <br>
+[[YJS 가이드 근데 이제 Socket.io를 곁들인]] <br>
+
+<strong> 인프라와 CI/CD </strong> <br>
+[[NCloud CI CD 구축]] <br>
+[[BE 개발 스택과 기술적 고민]] <br>
+[[private key로 원격 서버 접근]] <br>
+[[nCloud 서버, VPC 만들고 설정]] <br>
+[[monorepo로 변경]] <br>
+[[rabbit mq 사용법]] <br>
+
+<strong> 캐시, 최적화 </strong> <br>
+[[redis stream이란?]] <br>
+
+<strong> 인증, 인가, 보안 </strong> <br>
+[[passport로 oAuth 로그인 회원가입 구현]] <br>
+[[JWT로 인증 인가 구현]] <br>
+[[JWT 쿠키로 사용하기]] <br>
+[[refresh token 보완하기]] <br>
+
+</div>
+</details>
+
+
 
 
 ## 프로젝트 자료

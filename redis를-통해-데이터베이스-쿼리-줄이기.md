@@ -140,3 +140,6 @@ JSON이랑 비슷한 형태로 저장할 수 있기 때문에 페이지 정보�
 다음 포스팅에는 주기적인 데이터 영속화를 구현하면서 발생했던 여러가지 문제점과 해결 방안에 대해 작성해보겠습니다.
 
 읽어주셔서 감사합니다!
+
+다음 포스팅이 궁금하면?
+https://github.com/boostcampwm-2024/web15-OctoDocs/wiki/RedLock%EC%9C%BC%EB%A1%9C-%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4

@@ -23,17 +23,19 @@ RedLock이란 분산 환경에서 redis를 사용하여 Lock을 제공하는 분
 1. redis에 저장된 변경 사항 조회
 2. 변경 사항 postgres에 반영
 3. 메모리 절약을 위해 redis 변경 사항 삭제
-![image](https://github.com/user-attachments/assets/2a9fe381-bf52-4b8d-987f-81635aa3a3ef)
+<img src="https://github.com/user-attachments/assets/2a9fe381-bf52-4b8d-987f-81635aa3a3ef" width="600px">
 
 그런데 2번과 3번 연산을 수행 도중 변경 사항이 발생할 경우 아래 그림처럼 변경 사항이 postgres에 반영되지 않을 수 있습니다.
 
-![image](https://github.com/user-attachments/assets/fd44ab73-5cbe-4f76-9f45-899151582105)
+
+<img src="https://github.com/user-attachments/assets/fd44ab73-5cbe-4f76-9f45-899151582105" width="600px">
+
 
 즉 1, 2, 3번 연산을 수행하는 동안 redis에 대한 접근을 막아야 합니다.
 
 이를 위해 lock을 적용했습니다.
 
-![image](https://github.com/user-attachments/assets/81c3c089-70a4-45dc-9ea0-25a5ad576dd9)
+<img src="https://github.com/user-attachments/assets/81c3c089-70a4-45dc-9ea0-25a5ad576dd9" width="600px">
 
 변경 사항을 갱신하는 3개의 연산을 수행하기 전에 lock을 획득하고 수행이 끝난 뒤 lock을 해제합니다.
 

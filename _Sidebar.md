@@ -76,7 +76,7 @@
 </details>
 
 
-<details>
+<details open>
 <summary> <strong> 🚧 트러블슈팅 </strong> </summary>
 <div markdown="1">
 

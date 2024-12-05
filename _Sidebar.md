@@ -1,6 +1,6 @@
 ## 개발 문서
 
-<details>
+<details open>
 <summary> <strong>⚓️ 사용자 피드백과 버그 기록 </strong> </summary>
 <div markdown="1">
 
@@ -75,7 +75,7 @@
 </details>
 
 
-<details open>
+<details>
 <summary> <strong> 🚧 트러블슈팅 </strong> </summary>
 <div markdown="1">
 

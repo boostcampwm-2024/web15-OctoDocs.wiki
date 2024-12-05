@@ -36,7 +36,7 @@
 </details>
 
 
-<details>
+<details open>
 <summary> <strong> 📖 위키와 학습정리 </strong> </summary>
 <div markdown="1">
 

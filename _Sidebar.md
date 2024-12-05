@@ -16,7 +16,7 @@
 </details>
 
 
-<details>
+<details open>
 <summary> <strong> 👷🏻 기술적 도전 </strong> </summary>
 <div markdown="1">
 

@@ -22,7 +22,7 @@ yarn을 설치하기 위해 npm을 설치해주고 yarn을 글로벌로 설치�
 
 ```bash
 apt install npm 
-apt install -g yarn 
+npm install -g yarn 
 ```
 
 yarn 명령어를 입력했을 때 다음과 같은 오류가 뜬다면 원격 서버에 재접속 해줍니다.

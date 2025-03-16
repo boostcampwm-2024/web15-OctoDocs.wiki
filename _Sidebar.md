@@ -53,7 +53,7 @@
 [[YJS와 Websocket 그리고 React-Flow]] <br>
 [[YJS와 Socket.io]] <br>
 [[WebSocket과 Socket.io에 대해 간단히 알아보기]] <br>
-[[YJS 가이드 근데 이제 Socket.io를 곁들인]] <br>
+[[CRDT 라이브러리, YJS]] <br>
 
 <strong> 🏗️ 인프라와 CI/CD </strong> <br>
 [[NCloud CI CD 구축]] <br>

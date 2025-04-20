@@ -45,9 +45,6 @@ https://www.tag1consulting.com/blog/deep-dive-real-time-collaborative-editing-so
 
 Array, Map, Set 같은, 근데 자동적으로 state가 sync되는 Shared Types를 제공하는게 YJS의 핵심이다. 이 점에서 Rich Text Editor에 사용하기 적합하다.
 
-> 팟캐스트 1시간 동안 들었는데 뒷부분에서는 크게 뭐 얻어갈 건 없었네요ㅠㅁㅠ
-> 
-
 ---
 
 ## Websocket과 LevelDB
@@ -58,8 +55,8 @@ https://github.com/yjs/y-websocket
 
 https://github.com/yjs/y-leveldb
 
-- Socket IO로 사용을 할 수는 있는데 일반적인 방법은 아닌 것 같다. 일반적으로는 websocket을 사용하는 듯.
-- persistance를 위해서는 levelDB를 주로 사용하는 것 같다, y-leveldb 있어서 그냥 yjs의 일부라고 생각하고 그냥 써도 될듯..
+- Socket IO로 사용을 할 수는 있는데 일반적으로는 websocket을 사용.
+- persistance를 위해서는 levelDB를 주로 사용.
 
 ```tsx
 import * as Y from 'yjs'
@@ -80,8 +77,7 @@ const ydocPersisted = await persistence.getYDoc('my-doc')
 ydocPersisted.getArray('arr') // [1, 2, 3]
 ```
 
-- 메인 DB로는 현재 사용 중인 postgresql를 그대로 써도 될듯.. 하다. 무언가 검색할 일 생길 때도 좋을 것 같고..
-- 변화가 생기면 메인 DB에도 저장하는 건 그냥 이렇게 해주면 될 것 같다.
+- 영속화를 위해 메인 DB에도 저장하는 건 이런 방식으로 가능할 것 같다.
 
 ```tsx
 doc.on('update', async () => {
@@ -89,7 +85,7 @@ doc.on('update', async () => {
 });
 ```
 
-- 아니면 `Y.Map` 자체를 클라이언트랑 똑같이 `obeserve`할 수도 있는 듯
+- 서버에서 `Y.Map`을 클라이언트와 똑같이 `obeserve`할 수도 있다.
 
 ```tsx
 doc.getMap('nodes').observe(event => {
@@ -107,8 +103,6 @@ doc.getMap('nodes').observe(event => {
 });
 ```
 
-> 아니 YJS 엄청 좋네
-> 
 
 ---
 
@@ -252,15 +246,3 @@ edgesMap.observe(() => {
 ```
 
 ---
-
-## 후기
-
-### **기술적인 검증**
-
-무언가 실시간으로 상태를 공유할 때, YJS를 통해 어떻게든 할 수 있겠다는 생각이 듬. 예를 들어 현재 편집 중인 edge도 공유할 수는 있을 것 같다. 다만, 이를 어떻게 svg와 bezier curve로 표현할 수 있는지는 모르겠다. (양 끝점은 알아도 control point 정보가 없는데 어떻게 해야할지..) 아니면 투명한 노드를 만들어야할까?
-
-### **발견한 과제**
-
-라이브 커서를 구현한다고 했을 때, 문제가 될 만한 걸 발견했다. Canvas의 zoom, panning 상태다. 이를 통해 canvas 상의 x, y 위치를 계산해야 한다..! 악몽이 다시 떠오른다.. 
-
-levelDB 자체는 그냥 설정만 해주고 persistance를 위해서만 쓰면 될 것 같음. 문제는 그것보다는 서비스의 어떤 부분에서 같은 ws를 쓸 것인지를 결정해야할 것 같음.

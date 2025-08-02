@@ -30,7 +30,7 @@
 [[redis를 통해 데이터베이스 쿼리 줄이기]] <br>
 [[개발 환경, 배포 환경 및 CI/CD에 대한 개선 과정]] <br>
 [[워크스페이스 권한 설계, 구현 과정]] <br>
-[[RedLock으로 동시성 제어]] <br>
+[[redis 분산 lock으로 동시성 제어]] <br>
 [[소켓 서버와 api 서버 분리]] <br>
 [느슨한 결합을 위한 모듈화](https://tolerblanc.github.io/javascript/loose-coupled-with-ncp/)
 </div>
